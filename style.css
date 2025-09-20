@@ -1,0 +1,189 @@
+/* Base styling inspired by playerr design */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #fff;
+  position: relative;
+  background: linear-gradient(135deg, #222 0%, #111 100%);
+  transition: background 0.3s;
+}
+
+/* Interactive shimmer background */
+.shimmer-bg {
+  pointer-events: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 0;
+  background: radial-gradient(circle at var(--shimmer-x, 50vw) var(--shimmer-y, 50vh), rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.08) 40%, transparent 70%);
+  opacity: 0.8;
+  mix-blend-mode: lighten;
+  transition: background 1.2s cubic-bezier(.77,0,.18,1);
+}
+
+/* Main container with glassmorphism */
+.form-container {
+  background: rgba(30,30,30,0.96);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px 0 rgba(0,0,0,0.6), 0 0 0 2px rgba(255,255,255,0.1);
+  padding: 36px 28px 24px 28px;
+  width: 420px;
+  max-width: 95vw;
+  text-align: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1.5px solid #444;
+  overflow: hidden;
+  backdrop-filter: blur(14px) saturate(1.1);
+  z-index: 1;
+}
+
+/* Form title styling */
+.form-title {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 32px;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 16px rgba(255,255,255,0.4), 0 2px 8px rgba(0,0,0,0.6);
+  color: #fff;
+}
+
+/* Form styling */
+form {
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Input group styling */
+label {
+  display: block;
+  font-size: 1rem;
+  color: #eee;
+  font-weight: 500;
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+/* Input field styling */
+input, select, textarea {
+  width: 100%;
+  background: rgba(17,17,17,0.9);
+  border: 1px solid #444;
+  border-radius: 10px;
+  padding: 13px 16px;
+  color: #fff;
+  font-size: 1.07rem;
+  outline: none;
+  transition: border 0.2s, background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 6px rgba(255,255,255,0.1);
+}
+
+input:focus, select:focus, textarea:focus {
+  border: 1.5px solid #fff;
+  background: rgba(34,34,34,0.95);
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.1);
+}
+
+/* Radio button styling */
+input[type="radio"] {
+  width: auto;
+  margin-right: 8px;
+  transform: scale(1.2);
+}
+
+/* Button styling with gradient */
+input[type="submit"], button {
+  background: linear-gradient(90deg, #fff 0%, #222 100%);
+  color: #111;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-size: 1.07rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 12px rgba(255,255,255,0.1);
+  margin-top: 8px;
+  letter-spacing: 0.5px;
+  width: 100%;
+}
+
+input[type="submit"]:hover, button:hover {
+  background: linear-gradient(90deg, #222 0%, #fff 100%);
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.1);
+}
+
+/* Hidden section styling */
+#hided {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  background: rgba(30,30,30,0.8);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  backdrop-filter: blur(8px);
+}
+
+/* Textarea specific styling */
+textarea {
+  min-height: 80px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* Radio button container */
+div {
+  margin: 10px 0;
+}
+
+/* Smooth animations */
+* {
+  transition: all 0.2s ease;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .form-container {
+    padding: 24px 20px;
+    width: 95vw;
+  }
+  
+  .form-title {
+    font-size: 1.8rem;
+    margin-bottom: 24px;
+  }
+  
+  input, select, textarea {
+    font-size: 1rem;
+    padding: 12px 14px;
+  }
+}
+
+/* Auto-fill styling */
+input:-webkit-autofill,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #111 inset !important;
+  box-shadow: 0 0 0 1000px #111 inset !important;
+  -webkit-text-fill-color: #fff !important;
+  caret-color: #fff;
+  border: 1.5px solid #fff;
+}
